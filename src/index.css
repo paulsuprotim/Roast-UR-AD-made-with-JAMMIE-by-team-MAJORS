@@ -1,14 +1,65 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  /* Jammie v3 Paper & Ink Light Surfaces (zero black backgrounds) */
+  --bg: #ffffff;
+  --s1: #ffffff;
+  --s2: #f3f4f6;
+  --s3: #e8eaed;
+  --s4: #d9dce1;
+  --line: #e3e5e8;
+  --line-soft: #edeff1;
+
+  /* Jammie v6 Studio Stage */
+  --stage: #eef0f2;
+  --stage-hi: #fafbfc;
+  --floor: rgba(13, 15, 18, 0.1);
+  --stage-fg: #0d0f12;
+  --stage-fg-2: #545a63;
+
+  /* Ink */
+  --fg: #0d0f12;
+  --fg-1: #23272e;
+  --fg-2: #474c55;
+  --fg-3: #696f79;
+
+  /* Flavours */
+  --strawberry: #d7192f;
+  --strawberry-deep: #9e0f1f;
+  --strawberry-ink: #b3122a;
+  --marmalade: #f28c1b;
+  --blackcurrant: #3a1b4a;
+  --berry-cream: #ffb3c4;
+  --cream: #fff4e2;
+  --burnt-toast: #2c1614;
+
+  /* Elevation */
+  --lift-1: 0 1px 2px rgba(13, 15, 18, 0.06), 0 1px 1px rgba(13, 15, 18, 0.04);
+  --lift-2: 0 2px 4px rgba(13, 15, 18, 0.04), 0 12px 32px -8px rgba(13, 15, 18, 0.14);
+  --lift-3: 0 4px 12px rgba(13, 15, 18, 0.06), 0 32px 80px -16px rgba(13, 15, 18, 0.24);
+  --lift-stage: 0 2px 6px rgba(13, 15, 18, 0.06), 0 24px 56px -16px rgba(13, 15, 18, 0.22);
+  --shadow-flash: 8px 10px 0 rgba(13, 15, 18, 0.16);
+
+  /* Motion timings */
+  --dur-press: 100ms;
+  --dur-fade: 160ms;
+  --dur-sink: 240ms;
+  --dur-release: 200ms;
+  --rm-fade: 150ms;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--fg);
 }
 
 .font-display {
@@ -28,6 +79,48 @@ html {
   text-wrap: balance;
 }
 
+.shadow-flash {
+  box-shadow: var(--shadow-flash);
+}
+
+.lift-2 {
+  box-shadow: var(--lift-2);
+}
+
+.lift-stage {
+  box-shadow: var(--lift-stage);
+}
+
+.studio-stage-bg {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 25%,
+    var(--stage-hi) 0%,
+    var(--stage) 70%,
+    #e6e9ec 100%
+  );
+}
+
+/* 3D Perspective Stage Utilities */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.depth-z-sm {
+  transform: translateZ(16px);
+}
+
+.depth-z-md {
+  transform: translateZ(28px);
+}
+
+.depth-z-lg {
+  transform: translateZ(42px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -35,8 +128,15 @@ html {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: var(--rm-fade) !important;
+  }
+  .preserve-3d,
+  .depth-z-sm,
+  .depth-z-md,
+  .depth-z-lg {
+    transform: none !important;
   }
 }

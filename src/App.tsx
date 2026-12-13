@@ -260,7 +260,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#120E0E] text-[#FBF6EE]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0D0F12]">
       <Navbar
         onTryItNow={() => scrollToElement('roast-workspace')}
         onNavigateHome={() => setRoastResult(null)}
@@ -354,10 +354,10 @@ export default function App() {
         />
       </main>
 
-      <footer className="bg-[#120E0E] py-10 text-xs text-[#9C8E85]">
+      <footer className="bg-[#F3F4F6] py-10 text-xs text-[#696F79]">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
           <div>
-            <p className="font-display text-sm font-bold text-[#FBF6EE]">
+            <p className="font-display text-lg font-black uppercase tracking-tight text-[#0D0F12]">
               Roast UR AD — Your Ad. Our AI. No Mercy. Useful Feedback.
             </p>
             <p className="mt-1">
@@ -372,7 +372,7 @@ export default function App() {
                 e.preventDefault();
                 scrollToElement('roast-workspace');
               }}
-              className="hover:text-[#FBF6EE] hover:underline"
+              className="hover:text-[#0D0F12] hover:underline"
             >
               Roast Studio
             </a>
@@ -382,7 +382,7 @@ export default function App() {
                 e.preventDefault();
                 scrollToElement('about-jammie');
               }}
-              className="hover:text-[#FBF6EE] hover:underline"
+              className="hover:text-[#0D0F12] hover:underline"
             >
               About Jammie
             </a>
@@ -392,7 +392,7 @@ export default function App() {
                 refreshMetrics();
                 setAnalyticsOpen(true);
               }}
-              className="font-semibold text-[#D6C9BE] hover:text-[#FF6B2C] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B2C]"
+              className="font-semibold text-[#B3122A] hover:text-[#0D0F12] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7192F]"
             >
               Local Demo Metrics
             </button>
