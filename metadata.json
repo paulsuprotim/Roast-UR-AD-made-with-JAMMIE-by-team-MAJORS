@@ -1,0 +1,6 @@
+{
+  "name": "AD ROAST",
+  "description": "Your Ad. Our AI. No Mercy. Useful Feedback. Built by Team MAJORS for The Next Bet Hackathon 2026, Made with Jammie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
